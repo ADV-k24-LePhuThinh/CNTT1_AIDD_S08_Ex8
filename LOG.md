@@ -2,15 +2,14 @@
 
 Mức AI: AI-2 khi làm việc với agent (hỏi đáp, lập plan); AI-0 khi duyệt spec và plan.
 
-- Họ tên: Nam
-- Lớp: Nhóm chị Linh
+- Họ tên: Lê Phú Thịnh
+- Lớp: HCM-Ks24-CNTT1
 - Bản Antigravity (ghi như IDE hiển thị ở mục thông tin phiên bản; không thấy thì ghi "không thấy"): không thấy
 - Preset quyền đang dùng (Request Review, Auto hoặc Turbo): Request Review
-- Ngày làm: 16/12/2026
+- Ngày làm: 25/12/2026
 
 ## 1. Nhật ký brainstorm
 
-Phần này Nam đã ghi trong lúc hỏi đáp với agent (bản minh họa do người soạn viết, không phải phiên Antigravity ghi lại).
 
 | Lượt | Agent hỏi hoặc đề xuất | Loại | Mình trả lời | Nguồn câu trả lời |
 |---|---|---|---|---|
@@ -42,13 +41,13 @@ Phần này Nam đã ghi trong lúc hỏi đáp với agent (bản minh họa do
 
 ## 4. Lập plan
 
-- Tên tệp plan: ...
-- `node check.mjs plan <tệp plan>`: ...
-- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): ...
+- Tên tệp plan: `docs/plans/task-search-filter.md` và `docs/own-plan.md`
+- `node ../check.mjs plan docs/own-plan.md docs/specs/task-search-filter.md` đạt 7/7. Bản trong docs/plans cũng đạt 7/7, cả hai có lệnh kiểm cho 19/19 tiêu chí.
+- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): Task 1 kiểm nhiều loại lỗi nên chia kiểm chứng thành 5 truy vấn riêng cho ID sai, ngày sai, khoảng ngược, giá trị rỗng và khóa lạ. Cả 5 task đều có Run và Expected. Chưa triển khai tính năng.
 
 ## 5. Số liệu
 
 | Phần | Lượt gửi cho agent | Lần từ chối xin quyền | Agent có sửa src/ hay test/ không |
 |---|---|---|---|
 | Brainstorm | 7 | 0 | Không |
-| Plan | ... | ... | ... |
+| Plan | 3 | 0 | Không |
