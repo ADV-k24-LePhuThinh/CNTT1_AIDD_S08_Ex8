@@ -41,9 +41,11 @@ Mức AI: AI-2 khi làm việc với agent (hỏi đáp, lập plan); AI-0 khi d
 
 ## 4. Lập plan
 
-- Tên tệp plan: `docs/plans/task-search-filter.md` và `docs/own-plan.md`
-- `node ../check.mjs plan docs/own-plan.md docs/specs/task-search-filter.md` đạt 7/7. Bản trong docs/plans cũng đạt 7/7, cả hai có lệnh kiểm cho 19/19 tiêu chí.
-- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): Task 1 kiểm nhiều loại lỗi nên chia kiểm chứng thành 5 truy vấn riêng cho ID sai, ngày sai, khoảng ngược, giá trị rỗng và khóa lạ. Cả 5 task đều có Run và Expected. Chưa triển khai tính năng.
+- Tên tệp plan: `docs/own-plan.md` (plan tự viết, AI-0) và `docs/plans/task-search-filter.md` (plan của agent)
+- `node check.mjs plan` cho plan tự viết, chạy ở todo-api bằng `node ../check.mjs plan docs/own-plan.md docs/specs/task-search-filter.md`: Kết quả 7/7 mục đạt, phủ 19/19 tiêu chí của spec. Plan của agent cũng đạt 7/7.
+- Plan tự viết chia 6 task: chặn truy vấn sai, bỏ dấu, lọc ô tìm, lọc người và trạng thái, lọc hạn, ghi `docs/api.md`. Plan của agent có 5 task và tách `src/utils/text.js`, `src/utils/task-filter.js`; mình thêm `foldText` vào `src/utils/input.js` và để hàm đọc tham số trong `src/routes/tasks.js`.
+- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): Task 1 kiểm nhiều loại lỗi nên chia kiểm chứng thành nhiều truy vấn riêng cho ID sai, ngày sai, khoảng ngược, giá trị rỗng và khóa lạ. Cả 6 task đều có Run và Expected. Chưa triển khai tính năng.
+- So sánh hai plan ghi ở `PLAN_COMPARISON.md`, số lấy bằng `node check.mjs compare-plans todo-api`.
 
 ## 5. Số liệu
 
